@@ -22,7 +22,7 @@ export function SiteHeader() {
         <form className="search" action="/shop" role="search"><input name="q" aria-label="Search products" placeholder="Search kites, bags, toys" /><button>Search</button></form>
         <nav aria-label="Main">
           <Link href="/">Home</Link><Link href="/shop">Shop</Link><Link href="/about">About</Link>
-          <Link href="/safety">Safety</Link><Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link>
+          <Link href="/guides">Kite guides</Link><Link href="/safety">Safety</Link><Link href="/faq">FAQ</Link><Link href="/contact">Contact</Link>
         </nav>
         <div className="head-actions">
           {firebaseConfigured && <Link className="admin-link" href="/account">Account</Link>}
@@ -43,7 +43,7 @@ export function SiteFooter() {
         <div><b>Contact</b><p>{shop.phones.map(n => <span key={n}><a href={`tel:+91${n}`}>{n}</a><br /></span>)}<a href={`mailto:${shop.email}`}>{shop.email}</a></p></div>
       </div>
       <nav className="wrap footer-links" aria-label="Help">
-        <Link href="/about">About</Link><Link href="/safety">Kite safety</Link><Link href="/faq">FAQ</Link><Link href="/track-order">Track order</Link><Link href="/delivery-returns">Delivery and returns</Link>
+        <Link href="/about">About</Link><Link href="/guides">Kite guides</Link><Link href="/safety">Kite safety</Link><Link href="/faq">FAQ</Link><Link href="/track-order">Track order</Link><Link href="/delivery-returns">Delivery and returns</Link>
         <Link href="/privacy">Privacy</Link><Link href="/terms">Terms</Link>
       </nav>
       <div className="wrap footer-bottom">© 2027 Shiv Shakti Kites · Online payment is not available. Orders are confirmed on WhatsApp.</div>
