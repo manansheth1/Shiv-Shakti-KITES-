@@ -29,7 +29,7 @@ export function SiteHeader() {
           <Link className="cart-link" href="/cart">Cart <b>{count}</b></Link>
         </div>
       </header>
-      <nav className="bottom-bar" aria-label="Quick"><Link href="/">Home</Link><Link href="/shop">Shop</Link><Link href="/contact">Contact</Link><Link href="/cart">Cart ({count})</Link></nav>
+      <nav className="bottom-bar" aria-label="Quick"><Link href="/">Home</Link><Link href="/shop">Shop</Link>{firebaseConfigured && <Link href="/account">Account</Link>}<Link href="/contact">Contact</Link><Link href="/cart">Cart ({count})</Link></nav>
     </>
   );
 }

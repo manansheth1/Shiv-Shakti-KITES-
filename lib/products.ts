@@ -1,4 +1,4 @@
-export type Product = { id:string; slug:string; name:string; category:string; price:number; unit:string; badge?:string; description:string; color:string; emoji:string; demo:true; stockLabel:string };
+export type Product = { id:string; slug:string; name:string; category:string; price:number; unit:string; badge?:string; description:string; color:string; emoji:string; demo?:boolean; stockLabel?:string; image?:string };
 export const products: Product[] = [
  {id:'demo-001',slug:'classic-paper-kite',name:'Classic Paper Kite',category:'Paper Kites',price:49,unit:'pack of 5',badge:'Bestseller',description:'A colourful everyday paper kite pack. Demo listing: final design, price and availability will be confirmed by the shop.',color:'#d9f0ff',emoji:'🪁',demo:true,stockLabel:'Demo stock'},
  {id:'demo-002',slug:'designer-festival-kite',name:'Designer Festival Kite',category:'Designer & Fancy',price:99,unit:'piece',badge:'Festival pick',description:'Decorative designer kite for festive displays and family celebrations. Demo listing only.',color:'#fff0c2',emoji:'🎏',demo:true,stockLabel:'Demo stock'},

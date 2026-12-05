@@ -2,12 +2,33 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function signedIn() { return request.auth != null; }
-    function isOwner(uid) { return signedIn() && request.auth.uid == uid; }
-    // Public catalogue reads; writes must go through trusted server/admin code.
-    match /products/{productId} { allow read: if true; allow write: if false; }
-    match /users/{uid} { allow read, create, update: if isOwner(uid); allow delete: if false; }
-    match /orders/{orderId} { allow read: if signedIn() && resource.data.userId == request.auth.uid; allow create, update, delete: if false; }
-    match /coupons/{couponId} { allow read: if true; allow write: if false; }
+    // The shop owner. Keep in step with ADMIN_EMAIL in lib/use-auth.ts.
+    function isAdmin() {
+      return signedIn() && request.auth.token.email == 'shivshaktikites@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+    match /products/{id} {
+      allow read: if true;
+      allow write: if isAdmin();
+    }
+    match /users/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name', 'phone', 'address', 'email']);
+    }
+    match /orders/{id} {
+      allow read: if isAdmin() || (signedIn() && resource.data.userId == request.auth.uid);
+      allow create: if signedIn()
+        && request.resource.data.keys().hasOnly(['userId', 'email', 'name', 'phone', 'items', 'status', 'createdAt'])
+        && request.resource.data.userId == request.auth.uid
+        && request.resource.data.status == 'new'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.name is string && request.resource.data.name.size() <= 100
+        && request.resource.data.phone is string && request.resource.data.phone.size() <= 20
+        && request.resource.data.items is list && request.resource.data.items.size() <= 50;
+      allow update: if isAdmin()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+    }
     match /{document=**} { allow read, write: if false; }
   }
 }

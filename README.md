@@ -48,3 +48,12 @@ Add the keys to Vercel > Settings > Environment Variables (never into the code),
 - Reviews: in Google Cloud, enable "Places API (New)", turn on billing, create an API key limited to that API, and find your Place ID. Set `GOOGLE_PLACES_API_KEY` and `GOOGLE_PLACE_ID`. Google returns only a few reviews (up to 5). Each home page visit calls the API, so set a quota and budget alert.
 - Posts: request Business Profile API access (profile verified and active 60+ days, with a website). After approval, set up OAuth with the `business.manage` scope and fill the five `GOOGLE_...` post settings.
 - AI chat: create an API key in the Claude Console, set a spend limit, and set `ANTHROPIC_API_KEY`. Without it the chat gives basic fixed answers.
+
+## Switch on customer sign-in and admin (Firebase)
+1. In console.firebase.google.com create a project and add a Web app.
+2. Authentication > Sign-in method: enable Email/Password and Google. Settings > Authorized domains: add your website domain.
+3. Firestore Database: create it (production mode). Open Rules, paste all of `firestore.rules`, and Publish.
+4. In your hosting settings add the six `NEXT_PUBLIC_FIREBASE_...` values from the web app, then redeploy.
+5. On the website, create an account with shivshaktikites@gmail.com, open the verification email, sign in again, then open `/admin`.
+
+This replaces the older notes above about the admin preview page.

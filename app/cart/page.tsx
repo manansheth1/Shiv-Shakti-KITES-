@@ -2,13 +2,16 @@
 
 import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
-import { products } from '@/lib/products';
+import { useProducts } from '@/lib/use-products';
+import { ProductArt } from '@/components/product-art';
+import { SaveOrder } from '@/components/save-order';
 import { whatsappLink } from '@/lib/shop-info';
 import { readCart, writeCart, type CartItem } from '@/lib/cart';
 
 export default function Cart() {
   const [cart, setCart] = useState<CartItem[]>([]);
   const [ready, setReady] = useState(false);
+  const { products, loading } = useProducts();
 
   useEffect(() => {
     setCart(readCart());
@@ -27,7 +30,7 @@ export default function Cart() {
   const lines = useMemo(() => cart.flatMap(item => {
     const product = products.find(p => p.id === item.id);
     return product ? [{ ...item, product }] : [];
-  }), [cart]);
+  }), [cart, products]);
 
   const message = [
     'Hello Shiv Shakti Kites, I would like to enquire about these products:',
@@ -37,7 +40,7 @@ export default function Cart() {
   ].join('\n');
   const whatsappUrl = whatsappLink(message);
 
-  if (!ready) return <main className="wrap simple-page"><h1>Shopping cart</h1><p className="muted">Loading your cart…</p></main>;
+  if (!ready || loading) return <main className="wrap simple-page"><h1>Shopping cart</h1><p className="muted">Loading your cart…</p></main>;
 
   return (
     <main className="wrap simple-page">
@@ -53,7 +56,7 @@ export default function Cart() {
           <div>
             {lines.map(item => (
               <div className="cart-row" key={item.id}>
-                <span className="cart-emoji" style={{ background: item.product.color }}>{item.product.emoji}</span>
+                <span className="cart-emoji" style={{ background: item.product.color }}><ProductArt p={item.product} /></span>
                 <div className="cart-name"><b>{item.product.name}</b><small>{item.product.category} · Price to be confirmed</small></div>
                 <div className="qty">
                   <button aria-label={`Decrease ${item.product.name} quantity`} onClick={() => update(item.id, item.qty - 1)}>−</button>
@@ -71,6 +74,7 @@ export default function Cart() {
             <hr />
             <p className="total">Final price <b>Confirmed on WhatsApp</b></p>
             <a className="btn-primary full" href={whatsappUrl} target="_blank" rel="noreferrer">Enquire on WhatsApp ↗</a>
+            <SaveOrder items={lines.map(l => ({ name: l.product.name, qty: l.qty }))} />
             <small>No order or payment is placed until the shop confirms your enquiry.</small>
           </aside>
         </div>
