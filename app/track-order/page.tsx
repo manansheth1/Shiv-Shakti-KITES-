@@ -1,0 +1,2 @@
+import { whatsappLink } from '@/lib/shop-info';
+export default function TrackOrder(){return <main className="wrap simple-page narrow"><span className="eyebrow">ORDER UPDATES</span><h1>Track your order</h1><div className="notice"><b>Order tracking is not live yet.</b> Once Firebase orders and the admin fulfilment workflow are configured, customers will be able to see order status here.</div><p>For an existing offline purchase, please contact the shop:</p><a className="btn-primary" href={whatsappLink('Hello, I would like to check an order.')}>Ask on WhatsApp</a></main>}
