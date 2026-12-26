@@ -4,6 +4,7 @@ import { useEffect, useState } from 'react';
 import { shop } from '@/lib/shop-info';
 import { readCart } from '@/lib/cart';
 import { firebaseConfigured } from '@/lib/firebase';
+import { IconCart, IconGrid, IconHome, IconPhone } from './graphics';
 
 export function SiteHeader() {
   const [count, setCount] = useState(0);
@@ -16,8 +17,8 @@ export function SiteHeader() {
   }, []);
   return (
     <>
-      <div className="topline">🪁 Uttarayan 2027 collection · Delivery across India, subject to availability</div>
-      <header className="header wrap">
+      <div className="topline">Uttarayan 2027 collection · Delivery across India, subject to availability</div>
+      <div className="header-shell"><header className="header wrap">
         <Link href="/" className="brand"><img className="brand-logo" src="/logo.png" alt="" width={58} height={58} /><span>SHIV SHAKTI <small>KITES · SURENDRANAGAR</small></span></Link>
         <form className="search" action="/shop" role="search"><input name="q" aria-label="Search products" placeholder="Search kites, bags, toys" /><button>Search</button></form>
         <nav aria-label="Main">
@@ -26,10 +27,10 @@ export function SiteHeader() {
         </nav>
         <div className="head-actions">
           {firebaseConfigured && <Link className="admin-link" href="/account">Account</Link>}
-          <Link className="cart-link" href="/cart">Cart <b>{count}</b></Link>
+          <Link className="cart-link" href="/cart"><IconCart /> Cart <b>{count}</b></Link>
         </div>
-      </header>
-      <nav className="bottom-bar" aria-label="Quick"><Link href="/">Home</Link><Link href="/shop">Shop</Link>{firebaseConfigured && <Link href="/account">Account</Link>}<Link href="/contact">Contact</Link><Link href="/cart">Cart ({count})</Link></nav>
+      </header></div>
+      <nav className="bottom-bar" aria-label="Quick"><Link href="/"><IconHome />Home</Link><Link href="/shop"><IconGrid />Shop</Link>{firebaseConfigured && <Link href="/account">Account</Link>}<Link href="/contact"><IconPhone />Contact</Link><Link href="/cart"><IconCart />Cart ({count})</Link></nav>
     </>
   );
 }
